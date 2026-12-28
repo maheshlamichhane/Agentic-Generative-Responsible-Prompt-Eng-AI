@@ -1,0 +1,374 @@
+Generative AI:
+
+1. What is Generative AI?
+-> Generative AI is a type of artificial intelligence that can create new content based on what it has
+learned from training data.
+-> It can generate:
+- Text – articles, emails, answers, stories.
+- Images – illustrations, photos, designs.
+- Audio – speech, music, sounds.
+- Videos – video clips and animations.
+- Code – Java, Python, JavaScript, SQL, etc.
+For example, if you ask ChatGPT:
+Write a Java program to connect to a PostgreSQL database.
+
+It can generate a new Java program based on patterns and information learned during training.
+The important idea: Traditional AI often focuses on analyzing or predicting information, while Generative AI
+focuses on creating new content.
+
+
+
+
+2. How does Generative AI work?
+-> Let's understand this using a simple example.
+-> Imagine you want to build an AI that can generate Java code.
+-> The process has several stages:
+How Generative AI works
+
+1. Training Data
+
+Millions of examples: Java code, documentation, tutorials, books, etc.
+
+2. Model Training
+
+The model learns patterns, relationships and structures from the training data.
+
+3. Trained Model
+
+The model contains learned parameters (weights).
+
+4. User Prompt
+
+"Generate a Java REST API for user registration."
+
+5. Generated Output
+
+The model generates Java code based on the prompt.
+
+
+Let's understand these stages in more detail.
+Step 1: Training Data
+First, we provide a large amount of data to train the AI model.
+
+For example:
+- Java programs
+- Python programs
+- Books
+- Articles
+- Websites
+- Documentation
+The quality and characteristics of training data influence what the model learns.
+
+Step 2: Model Training
+The model learns patterns and relationships from the training data.
+
+For example, it may learn that:
+- Java classes contain methods.
+- Methods can accept parameters.
+- Spring Boot uses annotations such as @RestController.
+- REST APIs commonly use HTTP methods such as GET and POST.
+It does not simply memorize every program. It learns statistical patterns that help it generate new combinations.
+Step 3: Trained Model
+After training, the model has learned parameters called weights.
+
+These weights store what the model has learned in a mathematical form.
+
+When someone sends a prompt, the trained model uses those weights to generate a response.
+
+Step 4: Prompt
+A prompt is the instruction or input that we provide to Generative AI.
+
+For example:
+Create a Spring Boot REST API
+for user registration.
+
+Use:
+- Java
+- Spring Boot
+- PostgreSQL
+- JPA
+
+
+The model processes this input and generates a suitable response.
+Step 5: Output Generation
+The model generates content based on the input prompt.
+
+For text-generating models such as GPT, this typically happens by predicting the next token repeatedly.
+
+For example:
+
+Prompt:
+Java is a programming
+
+
+The model predicts possible next tokens:
+Possible next token	Probability
+language	70%
+tool	15%
+platform	10%
+framework	5%
+It selects a token according to its generation strategy.
+
+Then it predicts the next token again, continuing until the response is complete or a stopping condition is reached.
+
+This is called token-by-token generation.
+
+
+
+3. Difference between Traditional AI and Generative AI
+This is an important concept.
+
+Traditional AI generally analyzes data, classifies it, or predicts an outcome.
+
+Generative AI creates new content.
+
+Let's take a banking application example.
+Traditional AI	Generative AI
+Predicts whether a transaction is fraudulent.	Generates a transaction explanation.
+Predicts whether a customer will take a loan.	Generates a loan application summary.
+Classifies customer feedback as positive or negative.	Generates a response to customer feedback.
+Predicts customer churn.	Generates personalized customer communication.
+For example:
+
+Traditional AI:
+
+Input: Customer transaction details.
+
+Output: Fraud = Yes
+
+Generative AI:
+
+Input: Customer transaction details and a request for explanation.
+
+Output: "This transaction appears unusual because the amount and location differ from the customer's normal transaction patterns."
+
+Note: Generative AI can also perform classification and prediction, but content generation is its defining capability.
+
+
+4. Important concepts in Generative AI
+There are several important concepts you should understand.
+A. Large Language Models (LLMs)
+An LLM is an AI model trained on a large amount of text data to understand and generate human-like language.
+
+Examples:
+- GPT
+- Gemini
+- Claude
+- Llama
+For example, when you ask:
+
+"Explain microservices architecture."
+
+An LLM processes your prompt and generates an explanation.
+
+
+B. Transformer Architecture
+-> Transformer is a neural network architecture that has become fundamental to modern LLMs.
+-> One of its most important concepts is Attention Mechanism.
+-> Imagine this sentence:
+
+"Mahesh deposited money into his bank account because he received his salary."
+
+When processing the sentence, the model needs to understand relationships between words.
+
+Attention helps the model identify which other words are important when processing a particular word.
+
+For example, it can learn the relationship between "his" and "Mahesh".
+
+The transformer architecture uses attention to process relationships between tokens.
+
+
+C. Tokens
+AI models generally process text as tokens rather than complete sentences or words.
+
+For example:
+I love programming.
+
+
+The tokenizer might split this into:
+["I", " love", " programming", "."]
+
+
+The exact tokenization depends on the model.
+
+Tokens are important because models have limits on how much input and output they can process.
+D. Embeddings
+Embeddings convert words, sentences, or other data into numerical vectors.
+
+For example:
+Java       → [0.21, 0.45, 0.87, ...]
+Python     → [0.25, 0.42, 0.83, ...]
+Apple      → [0.91, 0.12, 0.31, ...]
+
+
+These numbers represent learned characteristics of the data.
+
+Similar meanings can have similar vector representations.
+
+Embeddings are widely used in semantic search and RAG systems.
+E. Inference
+Inference means using an already-trained model to generate an output.
+
+For example:
+1. You ask ChatGPT a question.
+2. The model processes your prompt.
+3. It generates a response.
+This is inference.
+
+Inference parameters such as temperature, Top-K, Top-P and Max Tokens can control aspects of generation.
+
+
+F. Fine-Tuning
+Fine-tuning means taking an already-trained model and training it further on a more specific dataset.
+
+For example:
+
+Imagine you have a general-purpose language model.
+
+You fine-tune it using banking-related documents and examples.
+
+It may become better at tasks such as:
+- Banking terminology.
+- Transaction explanations.
+- Customer support responses.
+- Financial document classification.
+Fine-tuning is different from training a model from scratch.
+G. RAG (Retrieval-Augmented Generation)
+RAG combines information retrieval with Generative AI.
+
+Imagine you develop a banking chatbot.
+
+You have thousands of internal documents containing:
+- Transaction rules.
+- Bank transfer procedures.
+- Customer service guidelines.
+- Account opening procedures.
+You don't want the model to rely only on its training knowledge.
+
+Instead, RAG works like this:
+How RAG works
+User Question
+
+"What is the maximum daily transfer limit?"
+
+Retriever
+
+Searches relevant internal banking documents.
+
+Relevant Documents
+
+Retrieves the applicable transfer-limit policy.
+
+LLM
+
+Uses the question and retrieved information to generate an answer.
+
+Final Answer
+
+Provides the transfer limit based on the retrieved policy.
+
+
+The main advantage is that the model can use relevant external information without needing to be retrained every time a document changes.
+5. Types of Generative AI models
+Different models generate different kinds of content.
+
+
+1. Text Generation Models
+
+Generate text, answers, summaries, stories and code.
+
+Example: GPT, Claude, Gemini.
+
+
+
+
+2. Image Generation Models
+
+Generate images based on text prompts.
+
+Example: DALL·E, Midjourney.
+
+
+
+
+3. Audio Generation Models
+
+Generate speech, music and sound effects.
+
+
+
+
+4. Video Generation Models
+
+Generate videos from text or image inputs.
+
+Example: Sora.
+
+
+
+6. What is the difference between Generative AI, Machine Learning and Deep Learning?
+This is another important topic.
+
+Think of them as related concepts:
+Artificial Intelligence (AI)
+
+Making machines perform intelligent tasks
+
+Machine Learning (ML)
+
+Learning patterns from data
+
+Deep Learning (DL)
+
+Learning using multi-layer neural networks
+
+Generative AI
+
+A major application area of deep learning that creates content
+
+Simplified learning relationship. Generative AI is not limited to deep learning in every possible approach, but modern GenAI relies heavily on it.
+7. Applications of Generative AI in real life
+Industry	Application
+Banking	Chatbots, transaction explanations, document summaries
+Healthcare	Medical document summaries, clinical assistance
+Software development	Code generation, debugging, test generation
+Education	Personalized learning, explanations, quizzes
+Marketing	Advertisements, content creation
+Customer support	Automated customer responses
+E-commerce	Product descriptions and recommendations
+For example, in a mobile banking application, Generative AI could help a customer ask:
+
+"Why did my bank transfer fail?"
+
+It could retrieve transaction status and relevant banking rules, then generate an understandable explanation.
+
+However, sensitive financial actions should still be controlled and validated by the banking application's backend, not left to the language model.
+8. Limitations of Generative AI
+Generative AI is powerful, but it has limitations.
+1. Hallucination: It can generate incorrect information while sounding confident.
+2. Bias: It can produce biased outputs based on its training data.
+3. Privacy: Sensitive information should not be shared without appropriate safeguards.
+4. Accuracy: Generated code or answers may contain mistakes.
+5. Security: Prompt injection can manipulate model behavior.
+6. Cost: Large models can require significant computing resources.
+7. Context limits: Models have limits on the amount of information they can process at once.
+Always validate important outputs, especially in banking, healthcare and other critical applications.
+9. Important Generative AI concepts to study
+Since you're learning Generative AI, I recommend understanding these topics in this order:
+Order	Topic
+1	Generative AI fundamentals
+2	Prompt Engineering
+3	Tokens and Tokenization
+4	Embeddings and Vector Databases
+5	Transformer Architecture
+6	Attention Mechanism
+7	Large Language Models (LLMs)
+8	Inference Parameters
+9	Fine-Tuning
+10	RAG
+11	AI Agents and Tool Calling
+12	LangChain and LLM Application Development
+
+-------------------------------------------------------------------------------------------------------------
+
+
