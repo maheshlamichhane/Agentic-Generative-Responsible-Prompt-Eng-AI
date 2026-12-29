@@ -371,4 +371,293 @@ Order	Topic
 
 -------------------------------------------------------------------------------------------------------------
 
+Diffusion Models in Generative AI
+-> A Diffusion Model is a type of Generative AI model that learns to generate new data, especially images,
+by learning how to remove noise from random data.
+-> In simple words:
+-> A diffusion model generates an image by starting with random noise and gradually removing that noise until
+a meaningful image is created.
+-> For example, imagine you want AI to generate a picture of a mountain. The model starts with an image that
+looks like TV static and gradually transforms it into a mountain picture.
 
+
+
+
+1. Two important processes in Diffusion Models
+Diffusion models work using two main processes:
+1. Forward Diffusion Process
+2. Reverse Diffusion Process
+
+
+
+
+
+
+A. Forward Diffusion Process
+-> In this process, the model gradually adds random noise to an original image.
+-> Imagine we have an original image of a cat.
+-> The process looks like this:
+- Step 1: Start with the original cat image.
+- Step 2: Add a small amount of random noise.
+- Step 3: Add more noise.
+- Step 4: Continue adding noise.
+- Step 5: Eventually, the image becomes completely random noise.
+Mathematically, we can represent this as:
+\[
+x_t = \sqrt{1-\beta_t}x_{t-1}+\sqrt{\beta_t}\epsilon
+\]
+
+Where:
+- \(x_t\) = Image at the current step.
+- \(x_{t-1}\) = Image from the previous step.
+- \(\beta_t\) = Amount of noise added.
+- \(\epsilon\) = Random noise.
+Important: The forward process is generally predefined. It does not need to learn how to add noise.
+
+
+
+B. Reverse Diffusion Process
+-> This is the most important part of a diffusion model.
+-> Here, the model learns to remove noise gradually and reconstruct a meaningful image.
+-> Imagine we start with completely random noise.
+
+The process:
+- Step 1: Start with random noise.
+- Step 2: The neural network predicts the noise present in the image.
+- Step 3: Remove the predicted noise.
+- Step 4: Repeat this process multiple times.
+- Step 5: Eventually, we get a meaningful image.
+The neural network learns this process during training.
+
+Remember:
+- Forward process = Adding noise.
+- Reverse process = Removing noise.
+2. How do Diffusion Models learn?
+Let's understand the training process.
+
+Suppose we have 10,000 images of cats.
+
+The model learns through the following steps:
+1. Take an original cat image.
+2. Randomly select a timestep.
+3. Add a known amount of noise to the image.
+4. Give the noisy image to the neural network.
+5. The neural network predicts the noise.
+6. Compare the predicted noise with the actual noise.
+7. Calculate the loss.
+8. Update the neural network's weights using backpropagation.
+
+The model commonly uses a loss function called Mean Squared Error (MSE):
+\[
+Loss = \frac{1}{N}\sum_{i=1}^{N}
+(\epsilon_i-\epsilon_{\theta}(x_t,t))^2
+\]
+
+Where:
+- \(\epsilon\) = Actual noise.
+- \(\epsilon_\theta\) = Noise predicted by the model.
+- \(N\) = Number of values being compared.
+The goal is to minimize the difference between actual noise and predicted noise.
+-------------------------------------------------------------------------------------------------------------
+
+Foundation Model Lifecycle
+
+i. Data Selection & Preparation:
+-> Curate high-quality datasets, clean and format data, and perform data augmentation(e.g combining data sources)
+-> There are tw types of data types
+1. Structured data
+-> Organized and follows a predictable format,such as SQL tables,spreadsheets, or JSON with specific fields and
+values.
+2. Unstructured data
+-> Lacks a fixed format,such as images,audio files,PDFs or social media posts.
+3. Labeled Data
+-> Includes tags or annotations for supervised learning(e.g diabetes Yes/No column as the target variable to
+predict the presence of diabetes; or "dog" or "cat" labels on images)
+
+4. Unlabeled Data
+-> Raw data without labels, used in unsupervised learning to identify patterns(e.g raw customer behaviour data
+OR untagged images)
+
+ii. Model Selection:
+-> Choose the foundation model based on application type(e.g GPT for language or diffusion models for images)
+and model size or architecture.
+
+iii. Pre-Training
+-> Train the selected model using the curated datasets to learn general features and patterns(takes time,
+resources and funds)
+
+iv. Fine-Tuning
+-> Refine the pre-trained model with domain-specific datasets and/or special techniques to adapt it to custom
+use-cases.
+
+v. Evaluation
+-> Assess performance using metrics(e.g accuracy,BLEU score,etc.) and ensure outputs meet quality standards.
+
+vi. Deployment:
+-> Deploy the model in production environments using tools like Bedrock & sagemaker for real-time or batch
+reference.
+
+vii. Monitoring & Feedback
+-> Track performance & feedback, and refine the model continuously to address any issues(e.g model drift)
+
+viii. Iteration & Maintenance
+-> Regularly update the model with new data, re-evaluate and implement a lifecycle management strategy for
+versioning and retraining.
+
+-------------------------------------------------------------------------------------------------------------
+
+Foundation model selection
+-> Involves choosing the most appropriate pre-trained model for your use-case or application.
+-> Ensures the selected model aligns with the size,complexity,and requirements of the intended use case.
+-> For businesses aiming to optimize costs and time its particularly important to choose a model that
+closely matches their needs.
+
+i. Cost
+ii. Modality
+iii. Customization
+iv. Foundation model selection
+v. Inference Options
+vi. Ability to scale
+vii. Size & Complexity
+viii. Language
+ix. Performance Benchmarks
+x. Architecture
+xi. Latency
+xii. Compliance & Licensing Agreements
+xiii. Environmental Considerations
+-------------------------------------------------------------------------------------------------------------
+Large Language Models
+
+Training
+-> Large language models are machine learning models that learn patterns in human text based on massive datasets
+-> Training LLMs involves feeding the model billions of sentences and using self-supervised learning with word
+masking to understand grammer,context,a and semantics
+-> Models learns by predicting missing words in a sequence,optimizing their internal parameters to minimize error.
+-> as a result of training LLMs can predict the next-best word following a given sequence of words.
+
+
+Inference
+-> Inference is the application of a trained LLM. i.e the process of using a trained LLM to generated responses.
+-> During inference, the LLM processes new inputs(e.g user queries) and generates output(e.g responses) based
+on its learned knowldge.
+-> The model generates one word at a time, considering all the original input texts PLUS all the already
+generated output words-to predict the most likely next word in the sequence.
+-> This process continues until the model predicts an End-of-Sequence(EOS) token, indicating that the response
+is complete.
+-------------------------------------------------------------------------------------------------------------
+
+Context Window
+-> The maximum number of tokens the model can consider at once during processing.
+-> Consists of the input text plus any generated text that the model considers when predicting the next
+word.
+-> Larger context window enable the model to capture long-range dependencies and understand complex structure
+in text.
+-> Models with a small context window may struggle with tasks requiring a broader understanding of context,
+like summarizing long documents or handling complex dialogues.
+-> Context windows can be 100,000+ tokens(and growing a new models are released)
+-> Increasing the context window size enhances the model's performance but also increases computations cost
+and memory usage.
+-> Once the context window is exceeded,older tokens are dropped,causing the model to "forget earlier parts of
+the input or conversation".
+-------------------------------------------------------------------------------------------------------------
+
+Tokens & Embeddings
+
+Tokens
+-> Tokens are basic building blocks that LLMs use to process and understand text as manageable pieces.
+-> They can represent words,subwords, or even individual characters, depending on the tokenizer used.
+-> For example, the word "cloud" may be treated as a single token while a longer word like "unpredictability"
+could be split into multiple tokens such as "un" "predict" "ability".
+
+
+
+Embeddings(vectors)
+-> Embeddings are numerical representation of tokens that capture their meaning and context.
+-> Each token is mapped to a high-dimensional vector, where tokens with similar meanings have closer values.
+-> These vectors enables the model to understand relationships between words,such as semantic similarity
+-> Embeddings allow LLMs to perform tasks like text,classification,translation or sentiment analysis by
+understanding the nuanced meaning or words.
+-> They are key to the models ability to generalize and infer meaning even when encountering new or rare words.
+-------------------------------------------------------------------------------------------------------------
+
+Transformers
+-> A neural network architecture designed to handle sequential data by focusing on relationship between
+different parts of the input.
+-> Training a neural network is the process of gradually and iteratively adjusting its parameters(weight &
+biases) to improve its ability to recognize patterns and make accurate predictions.
+-> Introduced in the paper "Attention is All You Need" 2017 by a team at google.
+-> Proved to be superior to its predecessors in the realm of Natural Language Processing(NLP) taks.
+-> The original Transformers architecture consists of an encoder(to process input data) and a decoder(to generate
+output)
+-> Modern LLMs(such as chatgpt) use only the decoder and are therefore also known as decoder only models.
+-> GPT = Generative Pre-trained Transformer
+-> Transformers are the backbone of modern LLMs such as GPT,BERT,and T5 due to their efficiency,scalibility and
+superior performance in capturing context.
+-------------------------------------------------------------------------------------------------------------
+
+Foundation Model Training
+
+1. Training from scratch(Pre-Training)
+-> Builds a Foundation Model(FM) entirely from the ground up using extensive data.
+-> Provides the most control and customization.
+-> Requires large datasets and high computational power, as it needs to establish all foundation knowldge.
+-> Results in a model fully tailored to highly specific needs but is resource-incentive, time-consuming
+and high cost.
+
+
+
+2. Continued Pre-Training
+-> Starts with an existing pre-trained model, broadening its knowledge across various domain-specific topics.
+-> Requires fewer resources than training from scratch since it builds on the existing model's knowldge.
+-> Note that continued pre-training is generally applied as needed,not continuously,to integrate new knowldge
+or data updates.
+-> Suitable for businesses needing deeper customization to align with proprietary data while leveraging the models
+foundational capabilities.
+-> Ideal for industries where the model needs to stay updated with evolving information or specialized terms.
+-------------------------------------------------------------------------------------------------------------
+
+Foundation Model Fine Tuning
+
+i. Domain-Specific Fine-Tuning
+-> Customizes a pre-trained model specifically for a particular domain like legal,medicine,financial etc
+improving relevance and accuracy.
+-> Uses domain-focused datasets to teach the model specialized vocabulary,context and nuances specific to that field.
+-> Fine-Tuning is sometimes also referred to as transfer learning
+
+ii. Instruction-Based Fine-Tuning
+-> Uses examples or instructions to a align the model's behaviour and responses with specific goals such as
+tone,style or response patterns.
+-> Enables more directed control over outputs, ensuring responses closely match business needs and guidelines.
+-> Commonly used in scenarios where the model must follow defined formats,tones or guidelines such as customer
+service.
+-> Requires a moderate amount of task-specific data to guide the model's responses according to desired
+instructions.
+
+
+iii. Reinforcement Learning with Human Feedback
+-> Trains the model to generate responses that are more useful,appropriate and aligned with human preferences.
+-> Utilizes iterative feedback, where human evaluators rank outputs,and this feedback fine-tunes the model
+to meet user expectations.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+Retrieval Augmented Generation(RAG)
+-> Combines foundation model's learned knowledge with relevant additional information to improve responses.
+-> Uses dynamic retrieval mechanisms to access database,documents or APIs making responses more context-aware
+-> Reduces hallucination by grounding responses in factual,dynamically sourced data.
+-> Integrates with enterprise knowledge bases,ensuring responses align with proprietary organizational data.
+
+
+Sample Use-Cases
+-> Customer support: Provides accurate,context-rich responses to customer inquiries.
+-> Enterprise Knowledge base: Enables employees to access enterprise policies,rules and accumulated knowledge
+easily for quick,informed decision-making within their roles.
+-> Legal Research: Retrieves relevant case law and legal documents to support accurate legal guidance.
+-> Healthcare: Supports medical professionals by pulling real-time data from clinical resources for informed
+patient responses.
+-------------------------------------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------------------------------------
