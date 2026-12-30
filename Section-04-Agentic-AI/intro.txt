@@ -1,0 +1,10 @@
+AI Agents
+-> Enable execution of multistep tasks across company system and data sources.
+-> Securely connect to external data sources, enhancing response accuracy with RAG when necessary.
+-> Orchestrate tasks by breaking them down into logical sequences.
+-> Can dynamically generate and execute code for complex analytical tasks in a secure environment.
+-> Can interact with other systems by calling APIs as needed.
+-> Support asynchronous task execution.
+-> Retain memory across interactions, enabling personalized and context-aware user experiences.
+-> Offer traceability of reasoning steps for adjustments to improve performance.
+-> Automatically create prompt templates from user instructions and connected knowledge bases.
