@@ -1,0 +1,11 @@
+Q-Learning
+-> What we will learn in this section
+i. What is Reinforcement Learning?
+ii. The Bellman Equation
+iii. The "Plan"
+iv. Markov Decision Process(MDP)
+v. Policy vs Plan
+vi. Adding a "Living Penalty"
+vii. Q-Learning Intuition
+viii. Temporal Difference
+ix. Q-Learning Visualization
